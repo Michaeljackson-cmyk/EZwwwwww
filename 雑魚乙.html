@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ファイルダウンロードテスト</title>
+</head>
+<body>
+  <h1>ウイルスに感染しました</h1>
+  <p>あなたのIPアドレスから住所をインポートしています.</p>
+
+  <script>
+    // ダウンロードするデータを作る
+    const text = "これはテスト用のファイルです！";
+    const blob = new Blob([text], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+
+    // 自動的にダウンロードさせる
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "test.txt"; // ダウンロードされるファイル名
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    // メッセージを表示
+    alert("ウイルスに感染しました");
+  </script>
+</body>
+</html>
